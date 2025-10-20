@@ -1,0 +1,24 @@
+<div class="cart mt-3">
+  <span (click)="toggleCart()" class="styleCart">
+    <i class="fas fa-shopping-cart fa-2x text-primary"></i>
+    <span *ngIf="cartItems.length > 0" class="styling">
+      {{ cartItems.length }}
+    </span>
+  </span>
+
+  <div *ngIf="showCart" class="cart-dropdown">
+    <div *ngFor="let item of cartItems; let i = index" class="cart-item">
+      {{ item.name }} - {{ item.prixTTC }} x {{ item.quantity }}
+      <span class="remove-item" (click)="removeItem(i)">&#10005;</span>
+    </div>
+
+    <div *ngIf="cartItems.length === 0">Panier vide</div>
+
+    <form *ngIf="cartItems.length > 0" (ngSubmit)="devientFacture()" #checkoutForm="ngForm" class="mt-2">
+      <strong>Total: {{ getTotalPrice() | number:'1.2-2' }} dt</strong><br>
+      <button type="submit" class="flex-shrink-0 btn btn-sm btn-primary px-2 py-1 styleButton">
+        proceed to checkout
+      </button>
+    </form>
+  </div>
+</div>

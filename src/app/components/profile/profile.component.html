@@ -1,0 +1,74 @@
+<section style="margin-top: 5%;">
+    <div class="container ">
+        <div class=" single_blog_text row shadow">
+            <div class="col-6">
+                <img *ngIf="decoded?.photo" [src]="'http://localhost:3002/myShortcut/' + decoded.photo" alt="Photo de profil" class="rounded-circle"
+                    width="300" height="300">
+            </div>
+            <div class=" col-6">
+
+                <div class="mt-4">
+                    <small class="fs-6">First Name:</small>
+                    <strong class=" ms-2">{{ decoded.firstName }}</strong>
+                </div><br>
+
+                <div>
+                    <small class="fs-6">Last Name:</small>
+                    <strong class="ms-2">{{ decoded.lastName }}</strong>
+                </div><br>
+
+                <div>
+                    <small class="fs-6">Telephone:</small>
+                    <strong class="ms-2">{{ decoded.tel }}</strong>
+                </div><br>
+
+                <div>
+                    <small class="fs-6">Email:</small>
+                    <strong class=" ms-2">{{ decoded.email }}</strong>
+                </div><br>
+
+
+                <button class="btn btn-warning my-5" (click)="updateProfile()">Modifier</button>
+
+                <div *ngIf="isEditing">
+                    <form class="" #editForm="ngForm" (ngSubmit)="editUser()">
+                        <div class="mb-3">
+                            <input type="file" #imgRef (change)="onPhotoSelected($event)" style="display: none;">
+                        </div>
+                        <button type="button" class="btn btn-outline-primary mb-3" (click)="imgRef.click()">Changer votre
+                            photo</button>
+                        <div class="mb-3">
+                            <input type="text" [(ngModel)]="tempUser.firstName" name="firstName" class="form-control"
+                                placeholder="Nom">
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" [(ngModel)]="tempUser.lastName" name="lastName" class="form-control"
+                                placeholder="Nom">
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" [(ngModel)]="tempUser.tel" name="tel" class="form-control"
+                                placeholder="Nom" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" [(ngModel)]="tempUser.cPwd" name="currentPwd" class="form-control"
+                                placeholder='Confirm the current Password'>
+                        </div>
+                        <span class="text-danger">{{errorMsg}}</span>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" [(ngModel)]="tempUser.nPwd" name="newPwd"
+                                placeholder='Enter New Password' #nPwdRef="ngModel"
+                                pattern=".*[!@#$%^&*()_\+\-\[\]{};':\\|,.>\/?].*">
+                        </div>
+                        <div *ngIf="nPwdRef.errors && nPwdRef.touched" class="text-danger">
+                            <span *ngIf="nPwdRef.errors['pattern']">Pwd must have at least one spetial caracter!</span>
+                        </div>
+                        <div>
+                            <input type="submit" class="btn btn-primary w-100 mb-3" value="Enregistrer">
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

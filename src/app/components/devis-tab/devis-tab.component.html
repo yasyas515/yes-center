@@ -1,0 +1,230 @@
+<!-- Tableau pour Agent/Admin -->
+<table class="table shadow" *ngIf="decoded.role=='agent' || decoded.role== 'admin'">
+    <thead>
+        <tr>
+            <th *ngIf="decoded.role=='admin'">ID</th>
+            <th>Client Name</th>
+            <th>Email</th>
+            <th>Date Creation</th>
+            <th>Formation</th>
+            <th>Prix TTC</th>
+            <th>Numero Devis</th>
+            <th>Validité</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let dev of devisTab">
+            <td *ngIf="decoded.role=='admin'">{{dev._id}}</td>
+            <td>{{dev.firstName}} {{dev.lastName}}</td>
+            <td>{{dev.email}}</td>
+            <td>{{dev.createdAt | date:'short'}}</td>
+
+            <!-- Formations -->
+            <td>
+                <!-- Si c'est un devis venant de requestQuoteId -->
+                <ng-container *ngIf="dev.requestQuoteId?.length > 0; else coursesFromQuote">
+                    <span *ngFor="let elt of dev.requestQuoteId">
+                        <span *ngFor="let course of elt.requestQuoteCourse">{{course.name}} | </span>
+                    </span>
+                </ng-container>
+
+                <!--  un devis venant de coursesId: devis manuel -->
+                <ng-template #coursesFromQuote>
+                    <span *ngFor="let course of dev.coursesId">{{course.name}} | </span>
+                </ng-template>
+            </td>
+
+            <!-- Prix TTC -->
+            <td>
+                {{ dev.totalTTC }} dt
+
+                <!-- <ng-container *ngIf="dev.requestQuoteId?.length > 0; else priceFromCourses">
+                    <span *ngFor="let elt of dev.requestQuoteId">
+                        <span *ngFor="let x of elt.requestQuoteCourse">{{x.prixTTC}} dt </span>
+                    </span>
+                </ng-container>
+
+                <ng-template #priceFromCourses>
+                    <span>{{dev.totalTTC}} dt </span>
+                </ng-template> -->
+            </td>
+
+            <td>{{dev.numeroDevis}} </td>
+            <td>{{dev.validite}}</td>
+
+            <!-- Statut -->
+            <td *ngIf="dev.status=='envoyee'">En attente d'acceptation client</td>
+            <td *ngIf="dev.status=='en_attente'">En cours de traitement</td>
+            <td *ngIf="dev.status=='accepte'">Accepté</td>
+            <td *ngIf="dev.status=='refuse'">Refusé</td>
+            <td *ngIf="dev.status=='transforme_en_facture'">Transformé en facture</td>
+
+            <td>
+                <button class="btn btn-primary" *ngIf="dev.status=='en_attente' && decoded.role=='agent'"
+                    (click)="devientDevis(dev._id)">Devient Devis</button>
+                <span *ngIf="dev.status=='envoyee' || dev.status=='transforme_en_facture' || dev.status=='accepte'" class="pdf-icon" (click)="openPdf(dev)">🧾</span>
+
+                <button class="btn btn-primary" *ngIf="dev.status=='accepte' && decoded.role=='agent'"
+                    (click)="devientFacture(dev._id)">Devient facture</button>
+
+
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+
+<!-- Tableau pour Client -->
+<table class="table shadow" *ngIf="decoded.role=='client'">
+    <thead>
+        <tr>
+            <th>Date Creation</th>
+            <th>Formation</th>
+            <th>Prix TTC</th>
+            <th>Numero Devis</th>
+            <th>Validité</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let dev of clientQuotes">
+            <td>{{dev.createdAt | date:'dd/MM/yyyy'}}</td>
+
+            <!-- Formations -->
+            <td>
+                <ng-container *ngIf="dev.requestQuoteId?.length > 0; else clientCourses">
+                    <span *ngFor="let elt of dev.requestQuoteId">
+                        <span *ngFor="let course of elt.requestQuoteCourse">{{course.name}} | </span>
+                    </span>
+                </ng-container>
+                <ng-template #clientCourses>
+                    <span *ngFor="let course of dev.coursesId">{{course.name}} | </span>
+                </ng-template>
+            </td>
+
+            <!-- Prix TTC -->
+            <td>
+                {{dev.totalTTC}} dt
+                <!-- <ng-container *ngIf="dev.requestQuoteId?.length > 0; else clientPrice">
+                    <span *ngFor="let elt of dev.requestQuoteId">
+                        <span *ngFor="let x of elt.requestQuoteCourse">{{x.prixTTC}} dt </span>
+                    </span>
+                </ng-container>
+                <ng-template #clientPrice>
+                    <span>{{dev.totalTTC}} dt </span>
+                </ng-template> -->
+            </td>
+
+            <td>{{dev.numeroDevis}}</td>
+            <td>{{dev.validite}}</td>
+
+            <!-- Statut -->
+            <td *ngIf="dev.status=='envoyee'">En attente d'acceptation client</td>
+            <td *ngIf="dev.status=='en_attente'">En cours de traitement</td>
+            <td *ngIf="dev.status=='accepte'">Accepté</td>
+            <td *ngIf="dev.status=='refuse'">Refusé</td>
+            <td *ngIf="dev.status=='transforme_en_facture'">Transformé en facture </td>
+            <span *ngIf="dev.status=='envoyee' || dev.status=='transforme_en_facture' || dev.status=='accepte'" class="pdf-icon" (click)="openPdf(dev)">🧾</span>
+
+
+            <td>
+                <button class="btn btn-success" *ngIf="dev.status=='envoyee'"
+                    (click)="acceptQuote(dev._id)">Accepter</button>
+                <button class="btn btn-warning" *ngIf="dev.status=='envoyee'"
+                    (click)="refusQuote(dev._id)">Refuser</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+
+
+<!-- <table class="table shadow" *ngIf="decoded.role=='agent' || decoded.role== 'admin'">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Client Name</th>
+            <th>Email</th>
+            <th>Date Creation</th>
+            <th>Formation</th>
+            <th>Prix TTC</th>
+            <th>Numero Devis</th>
+            <th>Validité</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let dev of devisTab">
+            <td>{{dev._id}}</td>
+            <td>{{dev.firstName}} {{dev.lastName}}</td>
+            <td>{{dev.email}}</td>
+            <td>{{dev.createdAt | date:'dd/MM/yyyy'}}</td>
+            <td *ngFor="let elt of dev.requestQuoteId">
+                <span *ngFor="let course of elt.requestQuoteCourse"> {{course.name}}
+                </span>
+            </td>
+            <td *ngFor="let elt of dev.requestQuoteId"><span
+                    *ngFor="let x of elt.requestQuoteCourse">{{x.prixTTC}}dt</span></td>
+            <td>{{dev.numeroDevis}}</td>
+            <td>{{dev.validite}}</td>
+            <td *ngIf="dev.status=='envoyee'">En attente d'acceptation client</td>
+            <td *ngIf="dev.status=='en_attente'">En cours de traitement</td>
+            <td *ngIf="dev.status=='accepte'">Accepté</td>
+            <td *ngIf="dev.status=='refuse'">Refusé</td>
+            <td *ngIf="dev.status=='transforme_en_facture'">Transformé en facture</td>
+            <td>
+                <button class="btn btn-primary" *ngIf="dev.status=='en_attente' && decoded.role=='agent'"
+                    (click)="devientDevis(dev._id)">Devient
+                    Devis</button>
+                <button class="btn btn-danger" *ngIf="dev.status=='accepte' && decoded.role=='agent'"
+                    (click)="devientFacture(dev._id)">Devient
+                    facture</button>
+            </td>
+        </tr>
+    </tbody>
+</table> -->
+<!-- les devis de chaque clients -->
+<!-- <table class="table shadow" *ngIf="decoded.role=='client'">
+    <thead>
+        <tr>
+            <th>Date Creation</th>
+            <th>Formation</th>
+            <th>Prix TTC</th>
+            <th>Numero Devis</th>
+            <th>Validité</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let dev of clientQuotes">
+            <td>{{dev.createdAt | date:'dd/MM/yyyy'}}</td>
+            <td *ngFor="let elt of dev.requestQuoteId">
+                <span *ngFor="let course of elt.requestQuoteCourse"> {{course.name}}
+                </span>
+            </td>
+            <td *ngFor="let elt of dev.requestQuoteId"><span
+                    *ngFor="let x of elt.requestQuoteCourse">{{x.prixTTC}}dt</span></td>
+            <td>{{dev.numeroDevis}}</td>
+            <td>{{dev.validite}}</td>
+            <td *ngIf="dev.status=='envoyee'">En attente d'acceptation client</td>
+            <td *ngIf="dev.status=='en_attente'">En cours de traitement</td>
+            <td *ngIf="dev.status=='accepte'">Accepté</td>
+            <td *ngIf="dev.status=='refuse'">Refusé</td>
+            <td *ngIf="dev.status=='transforme_en_facture'">Transformé en facture</td>
+            <td>
+                <button class="btn btn-success" *ngIf="dev.status=='envoyee'" (click)="acceptQuote(dev._id)">Accepte
+                    Devis</button>
+                <button class="btn btn-warning" *ngIf="dev.status=='envoyee'" (click)="refusQuote(dev._id)">Refuser
+                    Devis</button>
+
+            </td>
+        </tr>
+    </tbody>
+</table> -->

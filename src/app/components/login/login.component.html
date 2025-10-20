@@ -1,0 +1,27 @@
+<div class="modal-header mt-5">
+  <h5 class="modal-title text-center">Login</h5>
+  <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+</div>
+<div class="modal-body">
+  <form [formGroup]="loginForm">
+    <div class="mb-3">
+      <input type="text" class="form-control" formControlName="email" placeholder="Email">
+    </div>
+    <div class="text-danger mb-2" *ngIf="loginForm.controls['email'].invalid && 
+                    (loginForm.controls['email'].dirty || loginForm.controls['email'].touched)">
+      <div *ngIf="loginForm.controls['email'].errors?.['required']">Email is required</div>
+      <div *ngIf="loginForm.controls['email'].errors?.['pattern']">Format email invalid
+      </div>
+    </div>
+    <div class="mb-3">
+      <input type="password" class="form-control" formControlName="pwd" placeholder="Password">
+    </div>
+    <div class="text-danger mb-2" *ngIf="loginForm.controls['pwd'].invalid && 
+                    (loginForm.controls['pwd'].dirty || loginForm.controls['pwd'].touched)">
+      <div *ngIf="loginForm.controls['pwd'].errors?.['required']">Password is required</div>
+
+    </div>
+    <button type="submit" class="btn btn-primary w-100" (click)="onSubmit($event)" [disabled]="loginForm.invalid">LOGIN</button>
+    <!-- <div class="text-danger">{{errorMsg}}</div> -->
+  </form>
+</div>

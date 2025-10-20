@@ -1,0 +1,45 @@
+<div class="container space shadow ">
+    <h3 class="text-center">Modifier la formation..</h3>
+    <form action="#" #courseForm="ngForm" (ngSubmit)="editCourse()">
+        <div class="form-group">
+            <label for="">Nom:</label>
+            <input type="text" class="form-control" [(ngModel)]="courseObj.name" name="name">
+        </div>
+        <div class="form-group">
+            <label for="">Catégorie:</label>
+            <input type="text" class="form-control" [(ngModel)]="courseObj.cat" name="cat">
+        </div>
+        <div class="form-group">
+            <label for="">Niveau:</label>
+            <input type="text" class="form-control" [(ngModel)]="courseObj.niveau" name="niveau">
+        </div>
+        <div class="form-group">
+            <label for="">Durée:</label>
+            <input type="text" class="form-control" [(ngModel)]="courseObj.duree" name="duree">
+        </div>
+        <div class="form-group">
+            <label for="">Prix TTC:</label>
+            <input type="number" class="form-control" [(ngModel)]="courseObj.prixTTC" name="prixTTC">
+        </div>
+        <div class="form-group">
+            <label for="">HT:</label>
+            <input type="number" class="form-control" [(ngModel)]="courseObj.ht" name="ht">
+        </div>
+        <div class="form-group">
+            <label for="">TVA:</label>
+            <input type="number" class="form-control" [(ngModel)]="courseObj.tva" name="tva">
+        </div>
+        <div class="form-group">
+            <label for="">Description:</label>
+            <input type="text" class="form-control" [(ngModel)]="courseObj.description" name="description">
+        </div>
+        <div class="mb-3">
+            <input type="file" #imgRef (change)="onPhotoSelected($event)" style="display: none;">
+        </div>
+        <button type="button" class="btn btn-outline-primary mb-3" (click)="imgRef.click()">Changer votre
+            photo</button>
+        <div class="form-group">
+            <input type="submit" class="btn btn-primary py-3 px-5" value="Enregistrer les modifications">
+        </div>
+    </form>
+</div>

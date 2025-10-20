@@ -1,0 +1,115 @@
+<!-- Liste factures pour agent/admin -->
+<table class="table shadow" *ngIf="decoded.role=='agent' || decoded.role== 'admin'">
+    <thead>
+        <tr>
+            <th *ngIf="decoded.role== 'admin'">ID</th>
+            <th>Client Name</th>
+            <th>Email</th>
+            <th>Tel</th>
+            <th>Date Facturation</th>
+            <th>Numero Facture</th>
+            <th>Formation(s)</th>
+            <th>Prix TTC</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let dev of facturesTab">
+            <td *ngIf="decoded.role== 'admin'">{{dev._id}} </td>
+            <!-- Nom complet -->
+            <td>{{ dev.userId ? (dev.userId.firstName + ' ' + dev.userId.lastName) : (dev.firstName + ' ' +
+                dev.lastName) }}</td>
+
+            <!-- Email -->
+            <td>{{ dev.userId ? dev.userId.email : dev.email }}</td>
+
+            <!-- Téléphone -->
+            <td>{{ dev.userId ? dev.userId.tel : dev.tel }}</td>
+            <!-- <td>{{dev.firstName}} {{dev.lastName}}</td>
+            <td>{{dev.email}} </td>
+            <td>{{dev.tel}}</td>
+            <td *ngIf="dev.userId">{{dev.userId.firstName}} {{dev.userId.lastName}}</td>
+            <td *ngIf="dev.userId">{{dev.userId.email}}</td>
+            <td *ngIf="dev.userId">{{dev.userId.tel}}</td> -->
+
+
+            <td>{{dev.createdAt | date:'short'}}</td>
+            <td>{{dev.numeroFacture}}</td>
+            <td>
+                <!-- Cas facture issue d’un devis automatique -->
+
+                <ng-container *ngFor="let elt of dev.quoteId">
+                    <span *ngFor="let course of elt.requestQuoteCourse">{{course.name}} | </span>
+                </ng-container>
+
+                <!-- Cas facture issue d’un devis manuel -->
+                <ng-container *ngIf="dev.coursesId?.length">
+                    <span *ngFor="let c of dev.coursesId">{{c.name}} |<br></span>
+                </ng-container>
+                <!-- Cas facture issue d’un panier -->
+                <ng-container *ngIf="dev.items?.length">
+                    <span *ngFor="let c of dev.items">{{c.name}} |<br></span>
+                </ng-container>
+            </td>
+            <td>{{ dev.totalTTC}} dt</td>
+            <td *ngIf="dev.status=='envoyee'">Envoyé au client</td>
+            <td *ngIf="dev.status=='paye'">Payée</td>
+            <span class="pdf-icon" (click)="openPdf(dev)">🧾</span>
+            <td>
+                <button class="btn btn-danger" *ngIf="decoded.role== 'admin'">Delete</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- Liste factures pour client -->
+<table class="table shadow" *ngIf="decoded.role=='client'">
+    <thead>
+        <tr>
+            <th>Date Facturation</th>
+            <th>Numero Facture</th>
+            <th>Formation(s)</th>
+            <th>Prix TTC</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+
+
+        <tr *ngFor="let dev of clientInvoices">
+            <td>{{dev.createdAt | date:'short'}}</td>
+            <td>{{dev.numeroFacture}}</td>
+            <td>
+                <!-- Cas facture issue d’un devis automatique -->
+                <ng-container *ngIf="dev.quoteId?.length">
+                    <span *ngFor="let elt of dev.quoteId">
+                        <span *ngFor="let x of elt.requestQuoteId">
+                            <span *ngFor="let y of x.requestQuoteCourse">{{y.name}} |<br></span>
+                        </span>
+                    </span>
+                </ng-container>
+
+                <!-- Cas facture issue d’un devis manuel -->
+                <ng-container *ngIf="dev.coursesId?.length">
+                    <span *ngFor="let c of dev.coursesId">{{c.name}} |<br></span>
+                </ng-container>
+                <!-- Cas facture issue d’un panier -->
+                <span *ngFor="let c of dev.items">{{c.name}} |<br></span>
+
+            </td>
+            <td>{{dev.prixTTC || dev.totalTTC}} dt</td>
+            <td *ngIf="dev.status=='envoyee'">Facture reçue <span class="pdf-icon" (click)="openPdf(dev)">🧾</span></td>
+            <td *ngIf="dev.status=='paye'"> <button *ngIf="dev.status=='paye'" class="btn btn-success">✔ Payée</button><span class="pdf-icon" (click)="openPdf(dev)">🧾</span></td>
+
+            <td>
+                <button class="btn btn-primary" *ngIf="dev.status== 'envoyee'" (click)="payerFacture(dev._id)">Click
+                    Pour Payer</button>
+               
+
+            </td>
+
+        </tr>
+    </tbody>
+</table>

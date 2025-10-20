@@ -1,0 +1,10 @@
+.charts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin: 20px;
+}
+
+.charts-container canvas {
+  max-width: 100%;
+}

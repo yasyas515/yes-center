@@ -1,0 +1,13 @@
+<div class="charts-container">
+        <div class="shadow">
+                <h2>Volumes mensuels</h2>
+                <canvas baseChart [data]="barChartData" [labels]="labels" [options]="barChartOptions" [type]="'bar'">
+                </canvas>
+        </div>
+        <div class="shadow">
+                <h2>Chiffre d'affaires mensuel</h2>
+                <canvas baseChart [data]="lineChartData" [labels]="labels" [options]="lineChartOptions" [type]="'line'">
+                </canvas> 
+                <!-- balise HTML qui sert à dessiner des graphiques, images, animations -->
+        </div>
+</div>

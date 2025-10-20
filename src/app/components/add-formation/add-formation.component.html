@@ -1,0 +1,54 @@
+<div class="container space shadow ">
+    <h3 class="text-center">Add New Training</h3>
+    <form #addForm="ngForm">
+        <h5>{{formationObj.date | date: 'shortDate'}}</h5>
+        <div class="mb-3">
+            <input type="text" [(ngModel)]="formationObj.name" name="name" class="form-control" placeholder="Nom"
+                required>
+        </div>
+        <div class="mb-3">
+            <input type="text" [(ngModel)]="formationObj.cat" name="cat" class="form-control" placeholder="Catégorie"
+                required>
+        </div>
+        <div class="mb-3">
+            <input type="text" [(ngModel)]="formationObj.niveau" name="niveau" class="form-control" placeholder="Niveau"
+                required>
+        </div>
+        <div class="mb-3">
+            <input type="text" [(ngModel)]="formationObj.duree" name="duree" class="form-control" placeholder="Durée"
+                required>
+        </div>
+        <div class="mb-3">
+            <span>Prix TTC : {{ formationObj.prixTTC }} dt</span>
+        </div>
+        <div class="mb-3">
+            <input type="number" [(ngModel)]="formationObj.ht" name="ht" class="form-control" (input)="calculTTC()"
+                placeholder="Prix HT">
+        </div>
+        <div class="mb-3">
+            <input type="number" [(ngModel)]="formationObj.tva" name="tva" class="form-control" (input)="calculTTC()"
+                placeholder="TVA %">
+        </div>
+        <div class="mb-3">
+            <textarea [(ngModel)]="formationObj.description" name="description" class="form-control"
+                placeholder="Description.."></textarea>
+        </div>
+        <div class="mb-3">
+            <input type="file" name="photo" class="form-control" #filePicker (change)="onPhotoSelected($event)"
+                style="display: none;" required ngModel #fileRef="ngModel">
+        </div>
+        <div class="mb-3">
+            <button class="btn btn-outline-primary" (click)="filePicker.click()">Choose Photo </button>
+            <span class="ms-2" *ngIf="selectedFileName">{{ selectedFileName }}</span>
+            <span *ngIf="!selectedFileName" class="text-danger">*</span>
+        </div>
+        <div>
+            <span *ngIf="fileRef.errors?.['required'] && fileRef.touched">
+                photo obligatoire
+            </span>
+        </div>
+
+        <input type="submit" class="btn btn-primary w-100" (click)="addFormation()" [disabled]="addForm.invalid"
+            value="Add">
+    </form>
+</div>

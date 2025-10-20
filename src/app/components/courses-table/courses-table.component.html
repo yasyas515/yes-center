@@ -1,0 +1,35 @@
+<table class="table shadow">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>cat</th>
+            <th>Niveau</th>
+            <th>Duree</th>
+            <th>HT</th>
+            <th>TVA</th>
+            <th>PrixTTC</th>
+            <th>Description</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let course of coursesTab">
+            <td>{{course._id}}</td>
+            <td>{{course.name}}</td>
+            <td>{{course.cat}}</td>
+            <td>{{course.niveau}}</td>
+            <td>{{course.duree}}</td>
+            <td>{{course.ht}}dt</td>
+            <td>{{course.tva}}%</td>
+            <td>{{course.prixTTC}}dt</td>
+            <td>{{course.description}}</td>
+            <td>
+                <!-- <button class="btn btn-info">Display</button>
+                <button class="btn btn-warning">Edit</button> -->
+                <button class="btn btn-warning" (click)="editCourse(course._id)">Modifier</button>
+                <button class="btn btn-danger" (click)="deleteCourse(course._id)">Supprimer</button>
+            </td>
+        </tr>
+    </tbody>
+</table>

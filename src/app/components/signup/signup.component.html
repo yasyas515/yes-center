@@ -1,0 +1,82 @@
+<div class="container mt-5">
+  <h4>Create new account</h4>
+  <form [formGroup]="signupForm">
+    <div class="mb-3">
+      <input type="text" class="form-control" formControlName="firstName" placeholder="First Name">
+    </div>
+    <div class="text-danger mb-2" *ngIf="signupForm.controls['firstName'].invalid && 
+                    (signupForm.controls['firstName'].dirty || signupForm.controls['firstName'].touched)">
+      <div *ngIf="signupForm.controls['firstName'].errors?.['required']">First Name is required</div>
+      <div *ngIf="signupForm.controls['firstName'].errors?.['minlength']">First Name must have at
+        least 3 chars</div>
+    </div>
+    <div class="mb-3">
+      <input type="text" class="form-control" formControlName="lastName" placeholder="Last Name">
+    </div>
+    <div class="text-danger mb-2" *ngIf="signupForm.controls['lastName'].invalid && 
+                    (signupForm.controls['lastName'].dirty || signupForm.controls['lastName'].touched)">
+      <div *ngIf="signupForm.controls['lastName'].errors?.['required']">Last Name is required</div>
+      <div *ngIf="signupForm.controls['lastName'].errors?.['minlength']">Last Name must have at
+        least 5 chars</div>
+    </div>
+    <div class="mb-3">
+      <input type="text" class="form-control" formControlName="email" placeholder="Email">
+    </div>
+    <div class="text-danger mb-2" *ngIf="signupForm.controls['email'].invalid && 
+                    (signupForm.controls['email'].dirty || signupForm.controls['email'].touched)">
+      <div *ngIf="signupForm.controls['email'].errors?.['required']">Email is required</div>
+      <div *ngIf="signupForm.controls['email'].errors?.['pattern']">Format email invalid
+      </div>
+    </div>
+    <div class="mb-3">
+      <input type="tel" class="form-control" formControlName="tel" placeholder="Telephone">
+    </div>
+    <div class="text-danger mb-2" *ngIf="signupForm.controls['tel'].invalid && 
+                    (signupForm.controls['tel'].dirty || signupForm.controls['tel'].touched)">
+      <div *ngIf="signupForm.controls['tel'].errors?.['required']">Telephone is required</div>
+      <div *ngIf="signupForm.controls['tel'].errors?.['pattern']">Format invalid
+      </div>
+    </div>
+    <div class="mb-3">
+      <input type="text" class="form-control" formControlName="adresse" placeholder="ex: 15 Rue des Jasmins, Tunis">
+    </div>
+    <div class="text-danger mb-2" *ngIf="signupForm.controls['adresse'].invalid && 
+                    (signupForm.controls['adresse'].dirty || signupForm.controls['adresse'].touched)">
+      <div *ngIf="signupForm.controls['adresse'].errors?.['required']">Adresse is required</div>
+      <div *ngIf="signupForm.controls['adresse'].errors?.['pattern']">Format invalid</div>
+      <div *ngIf="signupForm.controls['adresse'].errors?.['minlength']">Adresse must have at
+        least 5 chars</div>
+    </div>
+    <div class="mb-3">
+      <input type="file" #filePicker (change)="onPhotoSelected($event)" formControlName="photo" class="form-control"
+        style="display: none;">
+    </div>
+    <div class="text-danger mb-2" *ngIf="signupForm.controls['photo'].invalid && signupForm.controls['photo'].touched">
+      <div *ngIf="signupForm.controls['photo'].errors?.['photo']">photo is required</div>
+    </div>
+
+    <div class="mb-3">
+      <button class="btn btn-outline-primary" (click)="filePicker.click()">Choose Your Photo </button>
+      <span class="ms-2" *ngIf="selectedFileName">{{ selectedFileName }}</span>
+      <span *ngIf="!selectedFileName" class="text-danger">*</span>
+    </div>
+    <div class="mb-3">
+      <input type="password" class="form-control" formControlName="pwd" placeholder="Password">
+    </div>
+    <div class="text-danger mb-2" *ngIf="signupForm.controls['pwd'].invalid && 
+                    (signupForm.controls['pwd'].dirty || signupForm.controls['pwd'].touched)">
+      <div *ngIf="signupForm.controls['pwd'].errors?.['required']">Password is required</div>
+      <div *ngIf="signupForm.controls['pwd'].errors?.['minlength']">
+        password must between 4 and 8 chars
+      </div>
+      <div *ngIf="signupForm.controls['pwd'].errors?.['maxlength']">
+        password must between 4 and 8 chars
+      </div>
+      <div *ngIf="signupForm.controls['pwd'].errors?.['pattern']">pwd must have at least one special char!</div>
+
+    </div>
+
+    <input type="submit" class="btn btn-primary w-100" (click)="signup()" [disabled]="signupForm.invalid"
+      value="Signup">
+  </form>
+</div>

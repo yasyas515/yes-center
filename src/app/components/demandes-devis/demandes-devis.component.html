@@ -1,0 +1,85 @@
+<table class="table shadow " *ngIf="decoded.role=='agent' || decoded.role== 'admin'">
+    <thead>
+        <tr>
+            <th *ngIf="decoded.role== 'admin'">ID</th>
+            <th>Client Name</th>
+            <th>Email</th>
+            <th>Tel</th>
+            <th>Formation</th>
+            <th>Date creation</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let group of demandesDevisTab" [ngClass]="{'table-warning': group.highlight}">
+            <td *ngIf="decoded.role== 'admin'">{{ group._id }}</td>
+            <td>{{ group.firstName }} {{ group.lastName }}</td>
+            <td>{{ group.email }}</td>
+            <td>{{ group.tel }}</td>
+
+            <td>
+                <select>
+                    <option *ngFor="let demande of group.demandes">
+                        <ng-container *ngFor="let elt of demande.requestQuoteCourse; let last = last">
+                            {{ elt.name }}<ng-container *ngIf="!last">, </ng-container>
+                        </ng-container>
+                    </option>
+                </select>
+            </td>
+
+            <td>{{ group.createdAt | date:'short' }}</td>
+
+            <td *ngIf="group.groupStatus == 'traite'">Demande acceptée</td>
+            <td *ngIf="group.groupStatus == 'en_attente'">En attente</td>
+
+
+            <td>
+                <button class="btn btn-success" *ngIf="group.groupStatus == 'en_attente' && decoded.role == 'agent'"
+                    (click)="addToQuote(group)">
+                    accept demande..
+                </button>
+
+                <button class="btn btn-warning" *ngIf="group.groupStatus == 'en_attente' && decoded.role == 'agent'">
+                    Refus
+                </button>
+                <button class="btn btn-danger" *ngIf="decoded.role == 'admin'">
+                    Supprimer
+                </button>
+            </td>
+        </tr>
+    </tbody>
+
+
+</table>
+<!-- affichage des requests de chaque client -->
+<table class="table shadow" *ngIf="decoded.role === 'client'">
+    <thead>
+        <tr>
+            <th>Formations demandées</th>
+            <th>Date création</th>
+            <th>Statut</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let group of clientRequest">
+            <!-- Select avec toutes les formations -->
+            <td>
+                <select>
+                    <option *ngFor="let demande of group.demandes">
+                        <ng-container *ngFor="let course of demande.requestQuoteCourse; let last = last">
+                            {{ course.name }}<ng-container *ngIf="!last">, </ng-container>
+                        </ng-container>
+                    </option>
+                </select>
+            </td>
+
+            <td>{{ group.createdAt | date: 'short' }}</td>
+
+            <td>
+                <span *ngIf="group.groupStatus === 'en_attente'">En attente</span>
+                <span *ngIf="group.groupStatus === 'traite'">Demande acceptée</span>
+            </td>
+        </tr>
+    </tbody>
+</table>

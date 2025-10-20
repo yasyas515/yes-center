@@ -1,0 +1,190 @@
+<div class="container shadow" style="margin-top: 3%;">
+    <h3 class="text-center">Add New Invoice</h3>
+    <form [formGroup]="factureForm" *ngIf="isManual">
+        <div class="mb-3">
+            <input type="text" formControlName="firstName" class="form-control" placeholder="Nom Client">
+        </div>
+        <div class="mb-3">
+            <input type="text" formControlName="lastName" class="form-control" placeholder="Prenom Client">
+        </div>
+        <div class="mb-3">
+            <input type="text" formControlName="entreprise" class="form-control" placeholder="Entreprise">
+        </div>
+        <div class="mb-3">
+            <input type="text" formControlName="tel" class="form-control" placeholder="tel">
+        </div>
+        <div class="mb-3">
+            <input type="text" formControlName="email" class="form-control" placeholder="email">
+        </div>
+        <div class="mb-3"><label>Formation(s):</label>
+            <select class="form-control" (change)=" miseAJourSelectedCourses()" formControlName="coursesId">
+                <option value="" disabled Selected>Choose Course(s)</option>
+                <option *ngFor="let course of courseTab" [value]="course._id">{{course.name}}</option>
+            </select>
+        </div>
+        <!-- Affichage des détails -->
+        <div *ngIf="selectedCourses.length > 0">
+            <div class="mt-3 mb-2" *ngFor="let course of selectedCourses">
+                <hr>
+                <p><strong>{{ course.name }}</strong></p>
+                <p>Prix HT : {{ course.ht }} dt</p>
+                <p>TVA : {{ course.tva }} %</p>
+                <p>Prix TTC : {{ course.prixTTC }} dt</p>
+            </div>
+            <hr>
+            <h5>Total TTC : {{ calculeTotalTTC() }} dt</h5>
+        </div>
+
+        <div class="mb-3">
+            <input type="number" formControlName="remise" class="form-control" placeholder="remise">
+        </div>
+
+        <input type="submit" class="btn btn-primary w-100" (click)="sendFacture()" value="Send Invoice">
+    </form>
+
+    <!-- formulaire de facture automatique apres accepter devis -->
+    <form *ngIf="isFromQuote" #invoiceForm="ngForm" (ngSubmit)="addToInvoice(foundQuote._id)">
+
+        <div class="mb-3">
+            <p><strong>Nom:</strong> {{ foundQuote.firstName }}</p>
+        </div>
+
+        <div class="mb-3">
+            <p><strong>Prénom:</strong> {{ foundQuote.lastName }}</p>
+        </div>
+
+        <div class="mb-3">
+            <p><strong>Email:</strong> {{ foundQuote.email }}</p>
+        </div>
+
+        <div class="mb-3">
+            <p><strong>Téléphone:</strong> {{ foundQuote.tel }}</p>
+        </div>
+
+        <div class="mb-3">
+            <strong>Formations:</strong><br>
+
+            <!-- Cas facture issue de devis manuel avec plusieurs formations -->
+            <div *ngIf="foundQuote.coursesId && foundQuote.coursesId.length > 0">
+                <div *ngFor="let course of foundQuote.coursesId">
+                    <p>
+                        {{ course.name }} - {{ course.duree || '' }}<br>
+                        Prix HT: {{ course.ht || 0 }} dt<br>
+                        TVA: {{ course.tva || 0 }}%<br>
+                        Prix TTC: {{ course.prixTTC || 0 }} dt
+                    </p>
+                </div>
+                <p><strong>Total TTC:</strong> {{ foundQuote.totalTTC || 0 }} dt</p>
+            </div>
+
+            <!-- Cas facture issue de devis issue de (requestQuote) -->
+
+            <div class="mb-3">
+                <p *ngFor="let elt of foundQuote.requestQuoteCourse">
+                    <strong>Formation:</strong>
+                    {{ elt.name }}
+                    <br><strong>Prix HT:</strong>
+                    {{ elt.ht }}dt
+                    <br> <strong>TVA:</strong>
+                    {{ elt.tva }}%
+                    <br> <strong>Prix TTC:</strong>
+                    {{ elt.prixTTC }}dt
+                </p>
+            </div>
+
+            <!-- <ng-template #singleCourse>
+                <p>
+                    {{ foundQuote.name || 'Formation' }}<br>
+                    Prix HT: {{ foundQuote.ht || 0 }} dt<br>
+                    TVA: {{ foundQuote.tva || 0 }}%<br>
+                    Prix TTC: {{ foundQuote.prixTTC || 0 }} dt
+                </p>
+            </ng-template> -->
+        </div>
+        <div class="mb-3">
+            <p><strong>TotalTTC: {{ foundQuote.totalTTC }} dt</strong></p>
+
+        </div>
+
+        <div class="mb-3">
+            <input type="text" [(ngModel)]="foundQuote.remise" name="remise" class="form-control" placeholder="Remise">
+        </div>
+
+        <input type="submit" class="btn btn-primary w-100" value="Send invoice">
+    </form>
+
+    <!-- formulaire de facture automatique issus de panier -->
+
+    <form *ngIf="isFromCart" #panierForm="ngForm" >
+
+        <!-- Infos client -->
+        <div class="mb-3">
+            <p><strong>Nom:</strong> {{ clientInfo.firstName }}</p>
+            <p><strong>Prénom:</strong> {{ clientInfo.lastName }}</p>
+            <p><strong>Email:</strong> {{ clientInfo.email }}</p>
+            <p><strong>Téléphone:</strong> {{ clientInfo.tel }}</p>
+        </div>
+
+        <!-- Formations / produits du panier -->
+        <div class="mb-3">
+            <p><strong>Formations dans le panier:</strong></p>
+            <div *ngFor="let item of panierItems">
+                <p>
+                    {{ item.name }}<br>
+                    <!-- Prix HT: {{ item.ht || 0 }} dt<br>
+                    TVA: {{ item.tva || 0 }} %<br> -->
+                    Prix TTC: {{ item.prixTTC }} dt<br>
+                    Quantité: {{ item.quantity }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Total -->
+        <div class="mb-3">
+            <p><strong>Total TTC:</strong> {{ totalTTC }} dt</p>
+        </div>
+        <div class="mb-3">
+            <input type="text" class="form-control" placeholder="Entreprise">
+        </div>
+        <div class="mb-3">
+            <input type="text" class="form-control" placeholder="Matricule fiscale">
+        </div>
+        <!-- Remise -->
+        <!-- <div class="mb-3">
+            <input type="number" name="remise" class="form-control" placeholder="Remise">
+        </div> -->
+
+        <input type="button" class="btn btn-primary w-100" value="Pay" data-bs-toggle="modal"
+            data-bs-target="#paymentModal">
+    </form>
+    <!-- Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Paiement en ligne</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Total à payer : {{ totalTTC }} dt</p>
+
+                    <form #paymentForm="ngForm" (ngSubmit)="sendInvoiceFromCart()">
+                        <div class="mb-3">
+                            <input type="text" name="cardNumber" ngModel class="form-control"
+                                placeholder="Numéro de carte" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" name="expiry" ngModel class="form-control" placeholder="MM/AA" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" name="cvc" ngModel class="form-control" placeholder="CVC" required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Payer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>

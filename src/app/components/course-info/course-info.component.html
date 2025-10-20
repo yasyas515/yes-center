@@ -1,0 +1,105 @@
+<!-- About Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                <div class="position-relative h-100">
+                    <img class="img-fluid position-absolute w-100 h-100" src="assets/img/about.jpg" alt=""
+                        style="object-fit: cover;">
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                <!-- <h6 class="section-title bg-white text-start text-primary pe-3">About Us</h6> -->
+                <h1 class="mb-4">Formation: {{courseObj.name}}</h1>
+                <h1 class="mb-4">Durée: {{courseObj.duree}}</h1>
+                <h1 class="mb-4">Prix: {{courseObj.prixTTC}} dt</h1>
+                <p class="mb-4">Date de publication: <span class=" text-primary">{{courseObj.date |
+                        date:'shortDate'}}</span></p>
+                <!-- <p class="mb-4">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et
+                    eos. Clita erat ipsum et lorem et sit.</p> -->
+                <p class="mb-4">{{courseObj.description}}</p>
+                <div class="row gy-2 gx-4 mb-4">
+                    <div class="col-sm-6">
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Instructeurs qualifiés</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Cours en ligne</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Projects Innovatifs</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Bibliothèque</p>
+                    </div>
+                    <!-- <div class="col-sm-6">
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Online Classes</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>International Certificate</p>
+                    </div> -->
+                </div>
+                <button (click)="openFormQuote()" class="btn btn-primary py-3 px-5 mt-2 border-end" href="">Quote
+                    Request</button>
+                <!-- Modal Devis -->
+                <div class="modal fade" tabindex="-1" [ngClass]="{ 'show d-block': showModalForm }" role="dialog">
+                    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                        <div class="modal-content p-4">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Demande de devis</h5>
+                                <button type="button" class="btn-close" (click)="closeFormQuote()"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form #quoteForm="ngForm">
+                                    <div class="mb-3">
+                                        <label>First Name</label>
+                                        <input type="text" [(ngModel)]="devisObj.firstName" class="form-control"
+                                            name="firstName" required>
+                                    </div>
+                                    <span>{{errorMsg}}</span>
+                                    <div class="mb-3">
+                                        <label>Last Name</label>
+                                        <input type="text" [(ngModel)]="devisObj.lastName" class="form-control"
+                                            name="lastName" required>
+                                    </div>
+                                    <span>{{errorMsg}}</span>
+
+                                    <div class="mb-3">
+                                        <label>Email</label>
+                                        <input type="email" [(ngModel)]="devisObj.email" class="form-control"
+                                            name="email" required>
+                                    </div>
+                                    <span>{{errorMsg}}</span>
+                                    <div class="mb-3">
+                                        <label>Tel</label>
+                                        <input type="text" [(ngModel)]="devisObj.tel" class="form-control" name="tel"
+                                            required>
+                                    </div>
+                                    <span>{{errorMsg}}</span>
+
+                                    <div class="mb-3">
+                                        <label>Nom de l'entreprise (facultatif)</label>
+                                        <input type="text" [(ngModel)]="devisObj.entreprise" class="form-control"
+                                            name="entreprise">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label>Message ou besoin spécifique</label>
+                                        <textarea [(ngModel)]="devisObj.message" class="form-control" rows="3"
+                                            name="message"></textarea>
+                                    </div>
+                                    <button type="submit"
+                                        [disabled]="!this.devisObj.firstName || !this.devisObj.lastName || !this.devisObj.email"
+                                        (click)="sendQuote()" class="btn btn-primary">Envoyer le
+                                        devis</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Modal Devis -->
+                <button class="btn btn-primary py-3 px-5 mt-2" href="">Buy Now</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->

@@ -1,0 +1,103 @@
+<div class="container shadow" style="margin-top: 5%;" *ngIf="path=='/addQuote'">
+    <h3 class="text-center">Add New Quote</h3>
+    <!-- formulaire devis manuelle -->
+    <form #devisForm="ngForm" (ngSubmit)="sendQuote()">
+        <div class="mb-3">
+            <input type="text" [(ngModel)]="devisObj.firstName" name="firstName" class="form-control"
+                placeholder="Nom Client" required minlength="3" #nomRef="ngModel">
+        </div>
+        <div *ngIf="nomRef.errors && nomRef.touched" class="text-danger">
+            <span *ngIf="nomRef.errors['required']">Nom obligatoire</span>
+            <span *ngIf="nomRef.errors['minlength']">Minimum 3 caractères</span>
+        </div>
+        <div class="mb-3">
+            <input type="text" [(ngModel)]="devisObj.lastName" name="lastName" class="form-control"
+                placeholder="Prenom Client" required minlength="3" #prenomRef="ngModel">
+        </div>
+        <div *ngIf="prenomRef.errors && prenomRef.touched" class="text-danger">
+            <span *ngIf="prenomRef.errors['required']">Prenom obligatoire</span>
+            <span *ngIf="prenomRef.errors['minlength']">Minimum 3 caractères</span>
+        </div>
+        <div class="mb-3">
+            <input type="text" [(ngModel)]="devisObj.email" name="email" class="form-control" placeholder="email"
+                required #emailRef="ngModel" pattern="^[a-zA-Z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$">
+        </div>
+        <div *ngIf="emailRef.errors && emailRef.touched" class="text-danger">
+            <span *ngIf="emailRef.errors['required']">email obligatoire</span>
+            <span *ngIf="emailRef.errors['pattern']">Format email invalide</span>
+        </div>
+        <div class="mb-3"><label>Formation(s):</label>
+            <select multiple class="form-control" name="coursesId" (change)=" miseAJourSelectedCourses()"
+                [(ngModel)]="devisObj.coursesId">
+                <option disabled>Choose Course(s)</option>
+                <option *ngFor="let course of courseTab" [ngValue]="course._id">{{course.name}}</option>
+            </select>
+        </div>
+        <!-- Affichage des détails -->
+        <div *ngIf="selectedCourses.length > 0">
+            <div class="mt-3 mb-2" *ngFor="let course of selectedCourses">
+                <hr>
+                <p><strong>{{ course.name }}</strong></p>
+                <p>Prix HT : {{ course.ht }} dt</p>
+                <p>TVA : {{ course.tva }} %</p>
+                <p>Prix TTC : {{ course.prixTTC }} dt</p>
+            </div>
+            <hr>
+            <h5>Total TTC : {{ calculeTotalTTC() }} dt</h5>
+        </div>
+        <div class="mb-3">
+            <input type="text" [(ngModel)]="devisObj.validite" name="validite" class="form-control"
+                placeholder="Date de validité" required #validRef="ngModel">
+        </div>
+        <div *ngIf="validRef.errors && validRef.touched" class="text-danger">
+            <span *ngIf="validRef.errors['required']">validité obligatoire</span>
+        </div>
+        <input type="submit" class="btn btn-primary w-100" [disabled]="devisForm.invalid" value="Send Quote">
+    </form>
+</div>
+<!-- formulaire de devis automatique apres accepter demande devis -->
+<div class="container shadow" style="margin-top: 5%;" *ngIf="path !=='/addQuote'">
+    <h3 class="text-center">Add New Quote</h3>
+    <form #quoteForm="ngForm" (ngSubmit)="sendQuoteTraited()">
+
+        <div class="mb-3">
+            <p><strong>Nom: {{ quote.firstName }}</strong></p>
+
+        </div>
+        <div class="mb-3">
+            <p><strong>Prenom: {{ quote.lastName }}</strong></p>
+
+        </div>
+        <div class="mb-3">
+            <p><strong>Email: {{ quote.email }}</strong></p>
+
+        </div>
+        <div class="mb-3">
+            <p><strong>Tel: {{ quote.tel }}</strong></p>
+
+        </div>
+        <div class="mb-3">
+            <p *ngFor="let elt of quote.requestQuoteId">
+                <span *ngFor="let x of elt.requestQuoteCourse">
+                    <strong>Formation:</strong>
+                    {{ x.name }}
+                    <br><strong>Prix HT:</strong>
+                    {{ x.ht }}dt
+                    <br> <strong>TVA:</strong>
+                    {{ x.tva }}%
+                    <br> <strong>Prix TTC:</strong>
+                    {{ x.prixTTC }}dt
+                </span>
+            </p>
+        </div>
+        <div class="mb-3">
+            <p><strong>totalTTC: {{ quote.totalTTC }} dt</strong></p>
+
+        </div>
+        <div class="mb-3">
+            <input type="text" [(ngModel)]="devisObj.validite" name="validite" class="form-control"
+                placeholder="Date de validité" required>
+        </div>
+        <input type="submit" class="btn btn-primary w-100" [disabled]="quoteForm.invalid" value="Send Quote ">
+    </form>
+</div>

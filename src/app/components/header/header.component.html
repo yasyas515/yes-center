@@ -1,0 +1,81 @@
+<!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+    <a href="index.html" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+        <h2 class="m-0 text-primary"><i class="fa fa-book me-3"></i>YesCenter</h2>
+    </a>
+    <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto p-4 p-lg-0">
+
+            <form *ngIf="isLoggedIn() && decoded.role=='agent'" class="d-flex m-3" (submit)="Search($event)">
+                <input [(ngModel)]="searchObj" name="search" class="form-control" type="text" placeholder="Search...">
+                <button class="btn btn-outline-primary" type="submit">
+                    <i class="bi bi-search"></i> 
+                </button>
+            </form>
+
+
+
+
+            <a href="index.html" class="nav-item nav-link active" routerLink="">Home</a>
+            <div style="margin-right: 10px;" *ngIf="isLoggedIn()"><app-cart></app-cart></div>
+
+            <a routerLink="courses" class="nav-item nav-link">Courses</a>
+            <a *ngIf="isLoggedIn() && decoded.role=='client'" routerLink="dashboardClient"
+                class="nav-item nav-link">Dashboard</a>
+            <a *ngIf="isLoggedIn() && decoded.role=='agent'" routerLink="dashboardComptable"
+                class="nav-item nav-link">Dashboard</a>
+            <a *ngIf="isLoggedIn() && decoded.role=='admin'" routerLink="admin" class="nav-item nav-link">Dashboard</a>
+            <div *ngIf="isLoggedIn() && decoded.role=='agent'" class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Documents</a>
+                <div class="dropdown-menu fade-down m-0">
+                    <a routerLink="addQuote" class="dropdown-item">Add Quote</a>
+                    <a routerLink="addFacture" class="dropdown-item">Add Invoice</a>
+                </div>
+            </div>
+            <a *ngIf="isLoggedIn() && decoded.role=='admin'" routerLink="addFormation" class="nav-item nav-link">Add
+                Training</a>
+            <a *ngIf="isLoggedIn()" routerLink="profile" class="nav-item nav-link">
+                <div class="d-flex align-items-center">
+                    <img *ngIf="decoded?.photo" [src]="'http://localhost:3002/myShortcut/' + decoded.photo"
+                        alt="Photo de profil" class="rounded-circle me-2" width="40" height="40">
+
+                    <span class="fw-bold text-primary">
+                        {{ decoded.firstName }} {{ decoded.lastName }}
+                    </span>
+                </div>
+            </a>
+        </div>
+        <!-- Modal login -->
+        <div class="modal fade show" tabindex="-1" style="display: block;" *ngIf="showLoginModal" aria-modal="true"
+            role="dialog">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <app-login (closeModal)="closeLogin()"></app-login>
+                </div>
+            </div>
+        </div>
+        <div class="modal-backdrop fade show" *ngIf="showLoginModal"></div>
+        <!-- Modal login -->
+        <!-- <div class="modal fade show" tabindex="-1" style="display: block;" *ngIf="showSignModal" aria-modal="true"
+            role="dialog">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <app-signup (closeModal)="closeSignup()"></app-signup>
+                </div>
+            </div>
+        </div>
+        <div class="modal-backdrop fade show" *ngIf="showSignModal"></div>
+        <div class="d-flex align-items-center"> -->
+        <!-- Modal signup -->
+
+        <button *ngIf="!isLoggedIn()" class="btn btn-outline-primary me-2" (click)="openLogin()">Login</button>
+        <button *ngIf="!isLoggedIn()" class="btn btn-outline-primary me-2" routerLink="signup">Signup</button>
+        <button *ngIf="isLoggedIn()" class="btn btn-outline-primary me-2" 
+            (click)="logout()">Logout</button>
+
+    </div>
+</nav>
+<!-- Navbar End -->
